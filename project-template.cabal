@@ -7,7 +7,9 @@ cabal-version: 1.12
 name:           project-template
 version:        0.2.1.0
 synopsis:       Specify Haskell project templates and generate files
-description:    See initial blog post for explanation: <http://www.yesodweb.com/blog/2012/09/project-templates>
+description:    A library providing functions to create a Haskell project template file from
+                a stream of pairs of file paths and file contents and to unpack such a
+                template file.
 category:       Development
 homepage:       https://github.com/commercialhaskell/project-template#readme
 bug-reports:    https://github.com/commercialhaskell/project-template/issues
@@ -32,7 +34,7 @@ library
       src
   ghc-options: -Wall
   build-depends:
-      base ==4.*
+      base >=4.13 && <5
     , base64-bytestring
     , bytestring >=0.9
     , conduit >=1.2.8 && <1.4
@@ -56,16 +58,12 @@ test-suite test
   ghc-options: -Wall
   build-depends:
       QuickCheck
-    , base ==4.*
+    , base >=4.13 && <5
     , base64-bytestring
     , bytestring >=0.9
     , conduit >=1.2.8 && <1.4
-    , conduit-extra
     , containers
-    , directory
-    , filepath
     , hspec >=1.3
-    , mtl >=2.0
     , project-template
     , resourcet >=0.4.3
     , text >=0.11

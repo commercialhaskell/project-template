@@ -89,7 +89,7 @@ unpackTemplate perFile fixLine =
   CT.decode CT.utf8 .| CT.lines .| CL.map fixLine .| start
  where
   start =
-    await >>= maybe (return ()) go
+    await >>= maybe (pure ()) go
    where
     go t =
       case getFileName t of
@@ -102,7 +102,7 @@ unpackTemplate perFile fixLine =
           start
 
   binaryLoop = do
-    await >>= maybe (return ()) go
+    await >>= maybe (pure ()) go
    where
     go t =
       case getFileName t of
@@ -112,7 +112,7 @@ unpackTemplate perFile fixLine =
           binaryLoop
 
   textLoop isFirst =
-    await >>= maybe (return ()) go
+    await >>= maybe (pure ()) go
    where
     go t =
       case getFileName t of
@@ -179,7 +179,7 @@ codeWith ::
 codeWith size f =
   loop
  where
-  loop = await >>= maybe (return ()) push
+  loop = await >>= maybe (pure ()) push
 
   loopWith bs
     | S.null bs = loop

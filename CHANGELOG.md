@@ -8,6 +8,8 @@ and this project adheres to the
 
 ## UNRELEASED
 
+* Drop support for untested GHC versions before GHC 8.8.4
+
 ## 0.2.1.0 - 2020-07-06
 
 * Support `base64-bytestring-1.1.0.0`

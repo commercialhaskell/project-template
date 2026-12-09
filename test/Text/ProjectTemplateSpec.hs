@@ -23,7 +23,7 @@ spec = do
       m' <-
            execWriterT
          $ runConduit
-         $ mapM_ (yield . second return) (Map.toList m)
+         $ mapM_ (yield . second pure) (Map.toList m)
         .| createTemplate
         .| unpackTemplate receiveMem id
       let m'' = Map.fromList $ map (second $ mconcat . L.toChunks) $ Map.toList m'
