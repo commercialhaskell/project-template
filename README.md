@@ -1,7 +1,7 @@
 project-template
 ================
 
-A Haskell library to specify Haskell project templates and generate files.
+A Haskell library to generate and unpack project template files.
 
 ## Original motivation
 

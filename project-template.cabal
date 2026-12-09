@@ -5,11 +5,10 @@ cabal-version: 1.12
 -- see: https://github.com/sol/hpack
 
 name:           project-template
-version:        0.2.1.0
-synopsis:       Specify Haskell project templates and generate files
-description:    A library providing functions to create a Haskell project template file from
-                a stream of pairs of file paths and file contents and to unpack such a
-                template file.
+version:        0.3.0
+synopsis:       Generate and unpack project template files
+description:    A library providing functions to create a project template file from a stream
+                of pairs of file paths and file contents and to unpack such a template file.
 category:       Development
 homepage:       https://github.com/commercialhaskell/project-template#readme
 bug-reports:    https://github.com/commercialhaskell/project-template/issues
