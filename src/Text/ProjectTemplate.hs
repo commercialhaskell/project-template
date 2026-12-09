@@ -31,7 +31,7 @@ import qualified Data.ByteString as S
 import qualified Data.ByteString.Base64 as B64
 import qualified Data.ByteString.Lazy as L
 import           Data.Conduit
-                   ( ConduitM, (.|), await, awaitForever, leftover, runConduit
+                   ( ConduitT, (.|), await, awaitForever, leftover, runConduit
                    , yield
                    )
 import qualified Data.Conduit.Binary as CB
@@ -51,7 +51,7 @@ import           System.FilePath ( (</>), takeDirectory )
 -- | Create a template file from a stream of file/contents combinations.
 --
 -- Since 0.1.0
-createTemplate :: Monad m => ConduitM (FilePath, m ByteString) ByteString m ()
+createTemplate :: Monad m => ConduitT (FilePath, m ByteString) ByteString m ()
 createTemplate = awaitForever $ \(fp, getBS) -> do
   bs <- lift getBS
   case runConduit $ yield bs .| CT.decode CT.utf8 .| sinkNull of
@@ -82,9 +82,9 @@ createTemplate = awaitForever $ \(fp, getBS) -> do
 -- Since 0.1.0
 unpackTemplate ::
      MonadThrow m
-  => (FilePath -> ConduitM ByteString o m ()) -- ^ receive individual files
+  => (FilePath -> ConduitT ByteString o m ()) -- ^ receive individual files
   -> (Text -> Text) -- ^ fix each input line, good for variables
-  -> ConduitM ByteString o m ()
+  -> ConduitT ByteString o m ()
 unpackTemplate perFile fixLine =
   CT.decode CT.utf8 .| CT.lines .| CL.map fixLine .| start
  where
@@ -131,7 +131,7 @@ unpackTemplate perFile fixLine =
 -- | The first argument to 'unpackTemplate', specifying how to receive a file.
 --
 -- Since 0.1.0
-type FileReceiver m = FilePath -> ConduitM ByteString Void m ()
+type FileReceiver m = FilePath -> ConduitT ByteString Void m ()
 
 -- | Receive files to the given folder on the filesystem.
 --
@@ -168,14 +168,14 @@ data ProjectTemplateException
 
 instance Exception ProjectTemplateException
 
-decode64 :: Monad m => ConduitM ByteString ByteString m ()
+decode64 :: Monad m => ConduitT ByteString ByteString m ()
 decode64 = codeWith 4 B64.decodeLenient
 
 codeWith ::
      Monad m
   => Int
   -> (ByteString -> ByteString)
-  -> ConduitM ByteString ByteString m ()
+  -> ConduitT ByteString ByteString m ()
 codeWith size f =
   loop
  where
