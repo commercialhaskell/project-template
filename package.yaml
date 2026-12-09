@@ -1,0 +1,55 @@
+spec-version: 0.36.0
+
+name: project-template
+version: 0.2.1.0
+synopsis: Specify Haskell project templates and generate files
+description: |
+  A library providing functions to create a Haskell project template file from
+  a stream of pairs of file paths and file contents and to unpack such a
+  template file.
+github: commercialhaskell/project-template
+author:
+- Michael Snoyman
+maintainer:
+- Mike Pilgrem <public@pilgrem.com>
+- Michael Snoyman <michael@snoyman.com>
+category: Development
+extra-source-files:
+- CHANGELOG.md
+- README.md
+
+dependencies:
+- base >= 4 && < 5
+- base64-bytestring
+- bytestring >= 0.9
+- conduit >= 1.2.8 && < 1.4
+- conduit-extra
+- containers
+- directory
+- filepath
+- mtl >= 2.0
+- resourcet >= 0.4.3
+- text >= 0.11
+- transformers >= 0.2
+
+ghc-options:
+- -Wall
+
+library:
+  source-dirs: src
+  exposed-modules:
+  - Text.ProjectTemplate
+  dependencies:
+  - conduit-extra
+  - mtl >= 2.0
+
+tests:
+  test:
+    source-dirs: test
+    main: Spec.hs
+    other-modules:
+    - Text.ProjectTemplateSpec
+    dependencies:
+    - QuickCheck
+    - hspec >= 1.3
+    - project-template

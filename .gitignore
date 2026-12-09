@@ -1,5 +1,2 @@
-*.swp
-*.hi
-*.o
-dist/
+# Stack-related
 .stack-work/
