@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to the
 [Haskell Package Versioning Policy](https://pvp.haskell.org/).
 
-## 0.3.0
+## 0.3.0 - 2026-12-10
 
 * Drop support for untested GHC versions before GHC 8.8.4
 * Drop support for `conduit < 1.3.0`
