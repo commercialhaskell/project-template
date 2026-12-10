@@ -25,7 +25,6 @@ Each non-Base64 file to be generated (including the last such file in the
 project template) should end with an empty line.
 -}
 
-{-# LANGUAGE DeriveDataTypeable    #-}
 {-# LANGUAGE FlexibleContexts      #-}
 {-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
@@ -70,7 +69,6 @@ import qualified Data.Map as Map
 import           Data.Text ( Text )
 import qualified Data.Text as T
 import           Data.Text.Encoding ( encodeUtf8 )
-import           Data.Typeable ( Typeable )
 import           Data.Void ( Void )
 import           System.Directory ( createDirectoryIfMissing )
 import           System.FilePath ( (</>), takeDirectory )
@@ -192,7 +190,7 @@ receiveMem fp = do
 data ProjectTemplateException
   = InvalidInput Text
   | BinaryLoopNeedsOneLine
-  deriving (Show, Typeable)
+  deriving (Show)
 
 instance Exception ProjectTemplateException
 
